@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Stockage de l'énergie - Cours STI2D</title>
+
+    <!-- Configuration MathJax -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)'], ['$', '$']],
+                displayMath: [['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js">
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f8;
+            color: #222;
+        }
+        header {
+            background: #1e88e5;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+        header h2 {
+            margin: 0;
+            font-size: 1.2em;
+            font-weight: normal;
+        }
+        main {
+            padding: 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+        }
+        h2 {
+            color: #1565c0;
+            border-left: 5px solid #1565c0;
+            padding-left: 8px;
+            margin-top: 25px;
+        }
+        h3 {
+            color: #1976d2;
+            margin-top: 20px;
+        }
+        .objectif, .definition, .exemple, .exercice, .attention, .remarque {
+            border-radius: 6px;
+            padding: 10px 12px;
+            margin: 12px 0;
+        }
+        .objectif {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+        }
+        .definition {
+            background: #fff3e0;
+            border-left: 4px solid #fb8c00;
+        }
+        .exemple {
+            background: #e8f5e9;
+            border-left: 4px solid #43a047;
+        }
+        .exercice {
+            background: #f3e5f5;
+            border-left: 4px solid #8e24aa;
+        }
+        .attention {
+            background: #ffebee;
+            border-left: 4px solid #e53935;
+        }
+        .remarque {
+            background: #ede7f6;
+            border-left: 4px solid #5e35b1;
+        }
+        .formula-block {
+            background: #f0f4c3;
+            border-left: 4px solid #afb42b;
+            padding: 8px 10px;
+            margin: 10px 0;
+            font-family: "Consolas", "Courier New", monospace;
+        }
+        .figure {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 10px;
+            margin: 18px 0;
+            background: #fafafa;
+            text-align: center;
+        }
+        .figure img {
+            max-width: 100%;
+            height: auto;
+        }
+        .figure figcaption {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 8px;
+        }
+        details {
+            margin-top: 6px;
+            padding: 6px 8px;
+            background: #f9fbe7;
+            border-radius: 4px;
+            border: 1px dashed #cddc39;
+        }
+        details summary {
+            cursor: pointer;
+            font-weight: bold;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 10px 0;
+        }
+        th, td {
+            border: 1px solid #bbb;
+            padding: 6px 8px;
+            text-align: center;
+        }
+        th {
+            background: #e1f5fe;
+        }
+        footer {
+            background: #212121;
+            color: #eee;
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 25px;
+            font-size: 0.9em;
+        }
+        .qcm-choices {
+            margin-left: 15px;
+        }
+        .qcm-choices li {
+            margin-bottom: 4px;
+        }
+        .important {
+            font-weight: bold;
+            color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Stockage de l'énergie</h1>
+    <h2>Cours pour élèves de STI2D</h2>
+</header>
+
+<main>
+    <!-- OBJECTIFS -->
+    <section id="objectifs">
+        <div class="objectif">
+            <h2>Objectifs du cours</h2>
+            <ul>
+                <li>Comprendre les principaux <strong>moyens de stockage de l'énergie</strong>.</li>
+                <li>Savoir utiliser les <strong>formules de base</strong> (énergie, puissance, capacité).</li>
+                <li>Être capable de <strong>dimensionner un stockage</strong> (batterie, condensateur) pour une application simple.</li>
+                <li>Analyser les <strong>avantages et limites</strong> de chaque solution de stockage.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- FICHES EN IMAGES -->
+    <section id="fiches-images">
+        <h2>0. Fiches de synthèse en images</h2>
+
+        <figure class="figure">
+            <img src="images/79_StockageDeLenergie.png" alt="Fiche Stockage de l'énergie - Page 1">
+            <figcaption>
+                Fiche 5 – Stockage de l'énergie (page 1) : accumulateurs, super condensateurs et ressorts.
+            </figcaption>
+        </figure>
+
+        <figure class="figure">
+            <img src="images/80_StockageDeLenergie.png" alt="Fiche Stockage de l'énergie - Page 2">
+            <figcaption>
+                Fiche 5 – Stockage de l'énergie (page 2) : volants d'inertie et applications (gyropode, système Kers).
+            </figcaption>
+        </figure>
+
+        <div class="remarque">
+            Ces deux fiches peuvent être imprimées comme <strong>support papier</strong> ou projetées au vidéoprojecteur
+            pour introduire le cours et les activités.
+        </div>
+    </section>
+
+    <!-- RAPPELS -->
+    <section id="rappels">
+        <h2>1. Rappels sur l'énergie et la puissance</h2>
+
+        <div class="definition">
+            <strong>Puissance</strong> : grandeur qui caractérise la quantité d'énergie transférée par unité de temps.<br>
+            <div class="formula-block">
+                \( P = \dfrac{E}{t} \)
+            </div>
+            avec :
+            <ul>
+                <li>P : puissance en watt (W)</li>
+                <li>E : énergie en joule (J)</li>
+                <li>t : temps en seconde (s)</li>
+            </ul>
+        </div>
+
+        <div class="definition">
+            <strong>Énergie électrique</strong> consommée ou stockée pendant un temps
+            \( t \) lorsqu'un appareil de puissance \( P \) fonctionne :
+            <div class="formula-block">
+                \( E = P \times t \)
+            </div>
+            En pratique, on utilise souvent les <strong>Wh</strong> ou <strong>kWh</strong> :
+            <ul>
+                <li>\( 1\,\text{Wh} = 3600\,\text{J} \)</li>
+                <li>\( 1\,\text{kWh} = 1000\,\text{Wh} \)</li>
+            </ul>
+        </div>
+
+        <div class="exemple">
+            <strong>Exemple 1 :</strong> Un appareil de 100 W fonctionne pendant 3 h.<br>
+            Énergie consommée :
+            <ul>
+                <li>\( E = P \times t = 100 \times 3 = 300\,\text{Wh} \)</li>
+                <li>En joules : \( E = 300 \times 3600 = 1{\,}080{\,}000\,\text{J} \)</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- DIFFERENTS MOYENS DE STOCKAGE -->
+    <section id="types-stockage">
+        <h2>2. Les principaux moyens de stockage de l'énergie</h2>
+
+        <p>Le stockage de l'énergie est indispensable pour :</p>
+        <ul>
+            <li>Adapter la production à la consommation (ex : panneaux photovoltaïques + batterie).</li>
+            <li>Assurer une <strong>autonomie</strong> lorsque le réseau électrique n'est pas disponible.</li>
+            <li>Améliorer la <strong>qualité de l'énergie</strong> (filtrage, écrêtage de pics, secours).</li>
+        </ul>
+
+        <!-- FIGURE 1 : VUE GLOBALE DES STOCKAGES -->
+        <figure class="figure">
+            <!-- Schéma simplifié sous forme de SVG -->
+            <svg viewBox="0 0 600 180" width="100%" height="180">
+                <!-- Production -->
+                <rect x="20" y="40" width="140" height="60" rx="8" ry="8" fill="#bbdefb" stroke="#1e88e5"/>
+                <text x="90" y="75" text-anchor="middle" font-size="14">Production</text>
+                <text x="90" y="92" text-anchor="middle" font-size="12">(PV, éolien, réseau)</text>
+
+                <!-- Flèche vers stockage -->
+                <line x1="160" y1="70" x2="230" y2="70" stroke="#424242" stroke-width="2"/>
+                <polygon points="230,70 222,64 222,76" fill="#424242"/>
+
+                <!-- Stockage -->
+                <rect x="230" y="30" width="140" height="80" rx="8" ry="8" fill="#c8e6c9" stroke="#43a047"/>
+                <text x="300" y="65" text-anchor="middle" font-size="14">Stockage</text>
+                <text x="300" y="82" text-anchor="middle" font-size="12">(batterie,</text>
+                <text x="300" y="98" text-anchor="middle" font-size="12">condensateur, etc.)</text>
+
+                <!-- Flèche vers utilisation -->
+                <line x1="370" y1="70" x2="440" y2="70" stroke="#424242" stroke-width="2"/>
+                <polygon points="440,70 432,64 432,76" fill="#424242"/>
+
+                <!-- Utilisation -->
+                <rect x="440" y="40" width="140" height="60" rx="8" ry="8" fill="#ffe0b2" stroke="#fb8c00"/>
+                <text x="510" y="75" text-anchor="middle" font-size="14">Utilisation</text>
+                <text x="510" y="92" text-anchor="middle" font-size="12">(charge, moteur, LED)</text>
+            </svg>
+            <figcaption>Chaîne énergétique simplifiée : production → stockage → utilisation.</figcaption>
+        </figure>
+
+        <h3>2.1. Stockage électrochimique : les batteries</h3>
+        <div class="definition">
+            Une <strong>batterie</strong> stocke l'énergie sous forme <strong>chimique</strong>, puis la restitue sous forme électrique.
+            Elle est caractérisée par :
+            <ul>
+                <li>Sa <strong>tension nominale</strong> \( U \) (V) : ex. 12 V</li>
+                <li>Sa <strong>capacité</strong> \( C \) (Ah) : ex. 50 Ah</li>
+            </ul>
+            L'énergie approximative stockée est donnée par :
+            <div class="formula-block">
+                \( E_{\text{Wh}} \approx U \times C \)
+            </div>
+        </div>
+
+        <!-- FIGURE 2 : SCHEMA BATTERIE -->
+        <figure class="figure">
+            <svg viewBox="0 0 400 150" width="100%" height="150">
+                <rect x="60" y="40" width="280" height="70" rx="10" ry="10" fill="#eeeeee" stroke="#424242" stroke-width="2"/>
+                <!-- Bornes -->
+                <rect x="90" y="30" width="20" height="20" fill="#ef5350" stroke="#b71c1c"/>
+                <rect x="290" y="30" width="20" height="20" fill="#b0bec5" stroke="#455a64"/>
+                <text x="100" y="25" text-anchor="middle" font-size="16" fill="#b71c1c">+</text>
+                <text x="300" y="25" text-anchor="middle" font-size="16" fill="#263238">-</text>
+
+                <text x="200" y="75" text-anchor="middle" font-size="14">Batterie 12 V - 50 Ah</text>
+                <text x="200" y="95" text-anchor="middle" font-size="12">Stockage électrochimique</text>
+            </svg>
+            <figcaption>Représentation simplifiée d'une batterie 12 V - 50 Ah.</figcaption>
+        </figure>
+
+        <div class="exemple">
+            <strong>Exemple 2 :</strong> Calcul de l'énergie stockée dans une batterie 12 V, 50 Ah.<br>
+            <ul>
+                <li>\( E_{\text{Wh}} \approx 12 \times 50 = 600\,\text{Wh} \)</li>
+                <li>En joules : \( E = 600 \times 3600 = 2{\,}160{\,}000\,\text{J} = 2{,}16\,\text{MJ} \)</li>
+            </ul>
+        </div>
+
+        <div class="remarque">
+            On ne peut généralement pas utiliser 100 % de l'énergie théorique de la batterie
+            (limites de décharge, vieillissement, rendement…).
+        </div>
+
+        <h3>2.2. Stockage électrostatique : les condensateurs et supercondensateurs</h3>
+        <div class="definition">
+            Un <strong>condensateur</strong> stocke l'énergie dans un champ électrique entre deux armatures.
+            L'énergie stockée est donnée par :
+            <div class="formula-block">
+                \( E = \dfrac{1}{2} \, C \, U^{2} \)
+            </div>
+            avec :
+            <ul>
+                <li>\( C \) : capacité en farad (F)</li>
+                <li>\( U \) : tension en volt (V)</li>
+            </ul>
+        </div>
+
+        <!-- FIGURE 3 : CONDENSATEUR -->
+        <figure class="figure">
+            <svg viewBox="0 0 400 120" width="100%" height="120">
+                <!-- Armatures -->
+                <line x1="150" y1="40" x2="150" y2="80" stroke="#424242" stroke-width="4"/>
+                <line x1="200" y1="40" x2="200" y2="80" stroke="#424242" stroke-width="4"/>
+                <!-- Connexions -->
+                <line x1="80" y1="60" x2="150" y2="60" stroke="#424242" stroke-width="2"/>
+                <line x1="200" y1="60" x2="320" y2="60" stroke="#424242" stroke-width="2"/>
+                <!-- Texte -->
+                <text x="200" y="105" text-anchor="middle" font-size="14">Condensateur</text>
+            </svg>
+            <figcaption>Symbole simplifié d'un condensateur.</figcaption>
+        </figure>
+
+        <div class="exemple">
+            <strong>Exemple 3 :</strong> Un supercondensateur de 10 F chargé à 12 V.<br>
+            <ul>
+                <li>\( E = \dfrac{1}{2} \times 10 \times 12^{2}
+                        = 0{,}5 \times 10 \times 144 = 720\,\text{J} \)</li>
+                <li>En Wh : \( E \approx \dfrac{720}{3600} \approx 0{,}2\,\text{Wh} \)</li>
+            </ul>
+            <span class="important">Conclusion :</span> les supercondensateurs délivrent une puissance élevée mais stockent
+            moins d'énergie qu'une batterie.
+        </div>
+
+        <h3>2.3. Stockage mécanique : volant d'inertie</h3>
+        <div class="definition">
+            Le <strong>volant d'inertie</strong> stocke l'énergie sous forme de <strong>rotation</strong>.
+            <div class="formula-block">
+                \( E = \dfrac{1}{2} \, J \, \omega^{2} \)
+            </div>
+            avec :
+            <ul>
+                <li>\( J \) : moment d'inertie (kg·m²)</li>
+                <li>\( \omega \) : vitesse angulaire (rad·s\(^{-1}\))</li>
+            </ul>
+            Utilisé pour des applications nécessitant des variations rapides de puissance (tramways, bus, etc.).
+        </div>
+
+        <h3>2.4. Stockage gravitaire : STEP (Station de Transfert d'Énergie par Pompage)</h3>
+        <div class="definition">
+            L'énergie est stockée en pompant de l'eau vers un réservoir en altitude.
+            <div class="formula-block">
+                \( E = m \, g \, h \)
+            </div>
+            avec :
+            <ul>
+                <li>\( m \) : masse d'eau (kg)</li>
+                <li>\( g \) : accélération de la pesanteur (\( \approx 9{,}81\,\text{m·s}^{-2} \))</li>
+                <li>\( h \) : hauteur (m)</li>
+            </ul>
+        </div>
+
+        <h3>2.5. Stockage thermique et hydrogène</h3>
+        <ul>
+            <li><strong>Stockage thermique</strong> : énergie stockée sous forme de chaleur (ballon d'eau chaude, sels fondus...).</li>
+            <li><strong>Hydrogène</strong> : électricité → électrolyse → \( \text{H}_2 \) stocké → pile à combustible.</li>
+        </ul>
+    </section>
+
+    <!-- EXEMPLES APPLICATION STI2D -->
+    <section id="exemples">
+        <h2>3. Exemples d'application (STI2D)</h2>
+
+        <div class="exemple">
+            <strong>Exemple 4 :</strong> Autonomie d'un éclairage LED autonome.<br>
+            On dispose :
+            <ul>
+                <li>D'une batterie 12 V - 20 Ah</li>
+                <li>D'un ruban LED consommant 12 V - 10 W</li>
+            </ul>
+            Le système doit pouvoir fonctionner <strong>10 heures</strong> sans soleil. On utilise une batterie 12 V.
+            <strong>1) Énergie stockée dans la batterie :</strong><br>
+            \( E_{\text{Wh}} \approx 12 \times 20 = 240\,\text{Wh} \).<br><br>
+            <strong>2) Autonomie théorique :</strong><br>
+            \( t = \dfrac{E}{P} = \dfrac{240}{10} = 24\,\text{h} \).<br><br>
+            <span class="remarque">En réalité, à cause des pertes et pour préserver la batterie, l'autonomie sera un peu plus faible.</span>
+        </div>
+
+        <div class="exemple">
+            <strong>Exemple 5 :</strong> Condensateur de lissage après un redresseur.<br>
+            On utilise un condensateur de 2200 µF sous 25 V.<br>
+            Énergie maximale approximative :
+            <ul>
+                <li>\( C = 2200\,\mu\text{F} = 2{,}2 \times 10^{-3}\,\text{F} \)</li>
+                <li>\( E = \dfrac{1}{2} C U^{2}
+                        = 0{,}5 \times 2{,}2\times10^{-3} \times 25^{2}
+                        \approx 0{,}6875\,\text{J} \)</li>
+            </ul>
+            L'énergie stockée est faible : c'est surtout utile pour <strong>filtrer la tension</strong>, pas pour alimenter longtemps une charge.
+        </div>
+    </section>
+
+    <!-- EXERCICES AVEC CORRECTIONS -->
+    <section id="exercices">
+        <h2>4. Exercices d'application (avec corrigés)</h2>
+
+        <!-- Exercice 1 -->
+        <div class="exercice">
+            <h3>Exercice 1 : Dimensionnement d'une batterie pour un système PV</h3>
+            <p>
+                On souhaite alimenter un petit système autonome composé :
+            </p>
+            <ul>
+                <li>D'une carte Arduino et de capteurs : 2 W</li>
+                <li>D'une petite charge (LED, relais…) : 3 W</li>
+            </ul>
+            Le système doit pouvoir fonctionner <strong>10 heures</strong> sans soleil. On utilise une batterie 12 V.
+            <ol>
+                <li>Calculer la puissance totale consommée.</li>
+                <li>Calculer l'énergie nécessaire en Wh.</li>
+                <li>En déduire la capacité minimale de la batterie en Ah (on suppose 100 % de rendement pour simplifier).</li>
+            </ol>
+
+            <details>
+                <summary>Corrigé Exercice 1</summary>
+                <ol>
+                    <li>
+                        Puissance totale :<br>
+                        \( P_{\text{totale}} = 2 + 3 = 5\,\text{W} \).
+                    </li>
+                    <li>
+                        Énergie nécessaire :<br>
+                        \( E = P \times t = 5 \times 10 = 50\,\text{Wh} \).
+                    </li>
+                    <li>
+                        Capacité de la batterie :<br>
+                        \( C = \dfrac{E}{U} = \dfrac{50}{12} \approx 4{,}17\,\text{Ah} \).<br>
+                        On choisit une batterie d'au moins <strong>5 Ah</strong> pour avoir une marge.
+                    </li>
+                </ol>
+            </details>
+        </div>
+
+        <!-- Exercice 2 -->
+        <div class="exercice">
+            <h3>Exercice 2 : Comparaison batterie / supercondensateur</h3>
+            <p>
+                On compare :
+            </p>
+            <ul>
+                <li>Une batterie 12 V - 5 Ah</li>
+                <li>Un supercondensateur de 50 F chargé à 12 V</li>
+            </ul>
+            <ol>
+                <li>Calculer l'énergie de la batterie en Wh.</li>
+                <li>Calculer l'énergie du supercondensateur en joules puis en Wh.</li>
+                <li>Conclure sur la différence de capacité de stockage.</li>
+            </ol>
+
+            <details>
+                <summary>Corrigé Exercice 2</summary>
+                <ol>
+                    <li>
+                        Batterie :<br>
+                        \( E_{\text{batt}} \approx 12 \times 5 = 60\,\text{Wh} \).
+                    </li>
+                    <li>
+                        Supercondensateur :<br>
+                        \( E = \dfrac{1}{2} C U^{2}
+                             = 0{,}5 \times 50 \times 12^{2}
+                             = 3600\,\text{J} \).<br>
+                        En Wh : \( E = \dfrac{3600}{3600} = 1\,\text{Wh} \).
+                    </li>
+                    <li>
+                        Conclusion :<br>
+                        Pour la même tension, la batterie stocke environ
+                        \( \dfrac{60}{1} = 60 \) fois plus d'énergie que le supercondensateur.
+                    </li>
+                </ol>
+            </details>
+        </div>
+
+        <!-- Exercice 3 -->
+        <div class="exercice">
+            <h3>Exercice 3 : QCM sur le stockage de l'énergie</h3>
+
+            <p><strong>Question 1 :</strong> L'unité de capacité d'une batterie est :</p>
+            <ul class="qcm-choices">
+                <li>A. Le watt (W)</li>
+                <li>B. L'ampère-heure (Ah)</li>
+                <li>C. Le farad (F)</li>
+                <li>D. Le joule (J)</li>
+            </ul>
+
+            <p><strong>Question 2 :</strong> La formule de l'énergie stockée dans un condensateur est :</p>
+            <ul class="qcm-choices">
+                <li>A. \( E = U \times I \)</li>
+                <li>B. \( E = P \times t \)</li>
+                <li>C. \( E = \dfrac{1}{2} C U^{2} \)</li>
+                <li>D. \( E = m g h \)</li>
+            </ul>
+
+            <p><strong>Question 3 :</strong> Une STEP stocke l'énergie sous forme :</p>
+            <ul class="qcm-choices">
+                <li>A. Chimique</li>
+                <li>B. Gravitaire (position de l'eau en altitude)</li>
+                <li>C. Électrostatique</li>
+                <li>D. Thermique</li>
+            </ul>
+
+            <details>
+                <summary>Corrigé QCM</summary>
+                <ul>
+                    <li>Q1 : <strong>B</strong> (l'ampère-heure, Ah).</li>
+                    <li>Q2 : <strong>C</strong> ( \( E = \dfrac{1}{2} C U^{2} \) ).</li>
+                    <li>Q3 : <strong>B</strong> (énergie potentielle gravitaire de l'eau en altitude).</li>
+                </ul>
+            </details>
+        </div>
+
+        <!-- Tableau récapitulatif -->
+        <h3>4.1. Tableau récapitulatif des moyens de stockage</h3>
+        <table>
+            <tr>
+                <th>Type de stockage</th>
+                <th>Forme d'énergie</th>
+                <th>Avantages</th>
+                <th>Inconvénients</th>
+                <th>Applications typiques</th>
+            </tr>
+            <tr>
+                <td>Batterie</td>
+                <td>Chimique → électrique</td>
+                <td>Grande capacité, technologie mature</td>
+                <td>Vieillissement, masse, durée de charge</td>
+                <td>PV autonome, véhicules électriques</td>
+            </tr>
+            <tr>
+                <td>Supercondensateur</td>
+                <td>Électrostatique</td>
+                <td>Puissance instantanée élevée, grand nombre de cycles</td>
+                <td>Faible énergie stockée</td>
+                <td>Démarrage, récupération d'énergie, filtrage</td>
+            </tr>
+            <tr>
+                <td>Volant d'inertie</td>
+                <td>Mécanique (rotation)</td>
+                <td>Bon rendement, réponse rapide</td>
+                <td>Coût, sécurité mécanique</td>
+                <td>Tramway, bus, systèmes industriels</td>
+            </tr>
+            <tr>
+                <td>STEP</td>
+                <td>Gravitaire</td>
+                <td>Grande capacité, stockage longue durée</td>
+                <td>Nécessite un relief, fort investissement</td>
+                <td>Équilibrage du réseau électrique</td>
+            </tr>
+            <tr>
+                <td>Hydrogène</td>
+                <td>Chimique (H₂)</td>
+                <td>Stockage massif, longue durée</td>
+                <td>Rendement global faible, infrastructure complexe</td>
+                <td>Stations H₂, projets de stockage saisonnier</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section id="conclusion">
+        <h2>5. Conclusion</h2>
+        <p>
+            Le stockage de l'énergie est un enjeu <strong>majeur</strong> de la transition énergétique. Dans les systèmes
+            étudiés en STI2D (panneaux photovoltaïques, véhicules électriques, réseaux intelligents…), il est essentiel de :
+        </p>
+        <ul>
+            <li>Choisir le type de stockage adapté (batterie, supercondensateur, stockage gravitaire…)</li>
+            <li>Savoir <strong>estimer l'énergie nécessaire</strong> et dimensionner correctement la capacité de stockage</li>
+            <li>Tenir compte des <strong>rendements</strong>, des pertes et du vieillissement des composants</li>
+        </ul>
+        <p>
+            Les exercices proposés doivent vous permettre de maîtriser les <strong>calculs de base</strong> et de comprendre
+            les <strong>limites pratiques</strong> des systèmes de stockage.
+        </p>
+    </section>
+</main>
+
+<footer>
+    Dr.A.BLORFAN &mdash; Lycée ORT &mdash; 2025/2026
+</footer>
+</body>
+</html>
